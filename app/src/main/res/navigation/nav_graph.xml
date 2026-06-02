@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/welcomeFragment">
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.example.medical.ui.fragments.WelcomeFragment"
+        android:label="Welcome"
+        tools:layout="@layout/fragment_welcome">
+        <action
+            android:id="@+id/action_welcomeFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_welcomeFragment_to_registerRoleFragment"
+            app:destination="@id/registerRoleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.medical.ui.fragments.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerRoleFragment"
+            app:destination="@id/registerRoleFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_adminHomeFragment"
+            app:destination="@id/adminHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_medicoHomeFragment"
+            app:destination="@id/medicoHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_pacienteHomeFragment"
+            app:destination="@id/pacienteHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- ADMIN -->
+    <fragment
+        android:id="@+id/adminHomeFragment"
+        android:name="com.example.medical.ui.fragments.AdminHomeFragment"
+        android:label="Admin Home"
+        tools:layout="@layout/fragment_admin_home">
+        <action
+            android:id="@+id/action_adminHomeFragment_to_medicoListFragment"
+            app:destination="@id/medicoListFragment" />
+        <action
+            android:id="@+id/action_adminHomeFragment_to_pacienteListFragment"
+            app:destination="@id/pacienteListFragment" />
+        <action
+            android:id="@+id/action_adminHomeFragment_to_citasFragment"
+            app:destination="@id/citasFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicoListFragment"
+        android:name="com.example.medical.ui.fragments.MedicoListFragment"
+        android:label="Gestionar Médicos"
+        tools:layout="@layout/fragment_medico_list">
+        <action
+            android:id="@+id/action_medicoListFragment_to_medicoDetailFragment"
+            app:destination="@id/medicoDetailFragment" />
+        <action
+            android:id="@+id/action_medicoListFragment_to_registerMedicoFragment"
+            app:destination="@id/registerMedicoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicoDetailFragment"
+        android:name="com.example.medical.ui.fragments.MedicoDetailFragment"
+        android:label="Detalle del Médico"
+        tools:layout="@layout/fragment_medico_detail">
+        <action
+            android:id="@+id/action_medicoDetailFragment_to_medicoEditFragment"
+            app:destination="@id/medicoEditFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicoEditFragment"
+        android:name="com.example.medical.ui.fragments.MedicoEditFragment"
+        android:label="Editar Médico"
+        tools:layout="@layout/fragment_medico_edit" />
+
+    <fragment
+        android:id="@+id/pacienteListFragment"
+        android:name="com.example.medical.ui.fragments.PacienteListFragment"
+        android:label="Gestionar Pacientes"
+        tools:layout="@layout/fragment_paciente_list">
+        <action
+            android:id="@+id/action_pacienteListFragment_to_pacienteDetailFragment"
+            app:destination="@id/pacienteDetailFragment" />
+        <action
+            android:id="@+id/action_pacienteListFragment_to_registerPacienteFragment"
+            app:destination="@id/registerPacienteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pacienteDetailFragment"
+        android:name="com.example.medical.ui.fragments.PacienteDetailFragment"
+        android:label="Detalle del Paciente"
+        tools:layout="@layout/fragment_paciente_detail">
+        <action
+            android:id="@+id/action_pacienteDetailFragment_to_pacienteEditFragment"
+            app:destination="@id/pacienteEditFragment" />
+        <action
+            android:id="@+id/action_pacienteDetailFragment_to_historialAdminFragment"
+            app:destination="@id/historialAdminFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pacienteEditFragment"
+        android:name="com.example.medical.ui.fragments.PacienteEditFragment"
+        android:label="Editar Paciente"
+        tools:layout="@layout/fragment_paciente_edit" />
+
+    <fragment
+        android:id="@+id/citasFragment"
+        android:name="com.example.medical.ui.fragments.CitasFragment"
+        android:label="Citas Admin"
+        tools:layout="@layout/fragment_citas">
+        <action
+            android:id="@+id/action_citasFragment_to_citaDetailFragment"
+            app:destination="@id/citaDetailFragment" />
+        <action
+            android:id="@+id/action_citasFragment_to_citaFormFragment"
+            app:destination="@id/citaFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/citaFormFragment"
+        android:name="com.example.medical.ui.fragments.CitaFormFragment"
+        android:label="Formulario Cita"
+        tools:layout="@layout/fragment_cita_form" />
+
+    <fragment
+        android:id="@+id/citaDetailFragment"
+        android:name="com.example.medical.ui.fragments.CitaDetailFragment"
+        android:label="Detalle Cita"
+        tools:layout="@layout/fragment_cita_detail">
+        <action
+            android:id="@+id/action_citaDetailFragment_to_citaFormFragment"
+            app:destination="@id/citaFormFragment" />
+    </fragment>
+
+    <!-- MEDICO -->
+    <fragment
+        android:id="@+id/medicoHomeFragment"
+        android:name="com.example.medical.ui.fragments.MedicoHomeFragment"
+        android:label="Medico Home"
+        tools:layout="@layout/fragment_medico_home">
+        <action
+            android:id="@+id/action_medicoHomeFragment_to_medicoCitasFragment"
+            app:destination="@id/medicoCitasFragment" />
+        <action
+            android:id="@+id/action_medicoHomeFragment_to_medicoHistorialFragment"
+            app:destination="@id/medicoHistorialFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicoCitasFragment"
+        android:name="com.example.medical.ui.fragments.MedicoCitasFragment"
+        android:label="Mis Citas"
+        tools:layout="@layout/fragment_citas">
+        <action
+            android:id="@+id/action_medicoCitasFragment_to_citaDetailFragment"
+            app:destination="@id/citaDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicoHistorialFragment"
+        android:name="com.example.medical.ui.fragments.MedicoHistorialFragment"
+        android:label="Historial de Pacientes"
+        tools:layout="@layout/fragment_medico_historial">
+        <action
+            android:id="@+id/action_medicoHistorialFragment_to_historialDetalleFragment"
+            app:destination="@id/historialDetalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historialDetalleFragment"
+        android:name="com.example.medical.ui.fragments.HistorialDetalleFragment"
+        android:label="Detalle del Historial"
+        tools:layout="@layout/fragment_historial_detalle" />
+
+    <!-- PACIENTE -->
+    <fragment
+        android:id="@+id/pacienteHomeFragment"
+        android:name="com.example.medical.ui.fragments.PacienteHomeFragment"
+        android:label="Paciente Home"
+        tools:layout="@layout/fragment_paciente_home">
+        <action
+            android:id="@+id/action_pacienteHomeFragment_to_agendarCitaFragment"
+            app:destination="@id/agendarCitaFragment" />
+        <action
+            android:id="@+id/action_pacienteHomeFragment_to_pacienteCitasFragment"
+            app:destination="@id/pacienteCitasFragment" />
+        <action
+            android:id="@+id/action_pacienteHomeFragment_to_historialPacienteFragment"
+            app:destination="@id/historialPacienteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/agendarCitaFragment"
+        android:name="com.example.medical.ui.fragments.AgendarCitaFragment"
+        android:label="Agendar Cita"
+        tools:layout="@layout/fragment_agendar_cita">
+        <action
+            android:id="@+id/action_agendarCitaFragment_to_citaFormFragment"
+            app:destination="@id/citaFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pacienteCitasFragment"
+        android:name="com.example.medical.ui.fragments.PacienteCitasFragment"
+        android:label="Mis Citas"
+        tools:layout="@layout/fragment_citas">
+        <action
+            android:id="@+id/action_pacienteCitasFragment_to_citaDetailFragment"
+            app:destination="@id/citaDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historialPacienteFragment"
+        android:name="com.example.medical.ui.fragments.HistorialPacienteFragment"
+        android:label="Mi Historial Médico"
+        tools:layout="@layout/fragment_historial_paciente">
+        <action
+            android:id="@+id/action_historialPacienteFragment_to_historialDetalleFragment"
+            app:destination="@id/historialDetalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historialAdminFragment"
+        android:name="com.example.medical.ui.fragments.HistorialAdminFragment"
+        android:label="Historial del Paciente"
+        tools:layout="@layout/fragment_historial_paciente">
+        <action
+            android:id="@+id/action_historialAdminFragment_to_historialDetalleFragment"
+            app:destination="@id/historialDetalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerRoleFragment"
+        android:name="com.example.medical.ui.fragments.RegisterRoleFragment"
+        android:label="Register Role"
+        tools:layout="@layout/fragment_register_role">
+        <action
+            android:id="@+id/action_registerRoleFragment_to_registerMedicoFragment"
+            app:destination="@id/registerMedicoFragment" />
+        <action
+            android:id="@+id/action_registerRoleFragment_to_registerPacienteFragment"
+            app:destination="@id/registerPacienteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerMedicoFragment"
+        android:name="com.example.medical.ui.fragments.RegisterMedicoFragment"
+        android:label="Register Medico"
+        tools:layout="@layout/fragment_register_medico">
+        <action
+            android:id="@+id/action_registerMedicoFragment_to_medicoHomeFragment"
+            app:destination="@id/medicoHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerPacienteFragment"
+        android:name="com.example.medical.ui.fragments.RegisterPacienteFragment"
+        android:label="Register Paciente"
+        tools:layout="@layout/fragment_register_paciente">
+        <action
+            android:id="@+id/action_registerPacienteFragment_to_pacienteHomeFragment"
+            app:destination="@id/pacienteHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- NEW FRAGMENTS -->
+    <fragment
+        android:id="@+id/especialidadesFragment"
+        android:name="com.example.medical.ui.fragments.EspecialidadesFragment"
+        android:label="Especialidades"
+        tools:layout="@layout/fragment_especialidades">
+        <action
+            android:id="@+id/action_especialidadesFragment_to_medicosPorEspecialidadFragment"
+            app:destination="@id/medicosPorEspecialidadFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicosPorEspecialidadFragment"
+        android:name="com.example.medical.ui.fragments.MedicosPorEspecialidadFragment"
+        android:label="Médicos Disponibles"
+        tools:layout="@layout/fragment_medicos_por_especialidad" />
+
+    <fragment
+        android:id="@+id/acercaDeFragment"
+        android:name="com.example.medical.ui.fragments.AcercaDeFragment"
+        android:label="Acerca de"
+        tools:layout="@layout/fragment_acerca_de" />
+
+    <!-- GLOBAL ACTIONS -->
+    <action
+        android:id="@+id/action_global_welcomeFragment"
+        app:destination="@id/welcomeFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_global_especialidadesFragment"
+        app:destination="@id/especialidadesFragment" />
+
+    <action
+        android:id="@+id/action_global_acercaDeFragment"
+        app:destination="@id/acercaDeFragment" />
+
+</navigation>
